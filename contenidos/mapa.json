@@ -1,0 +1,107 @@
+{
+    "nombre": "Tiendas VH express",
+    "icono": "/contenido/iconoVH.png",
+    "ubicacion":"Paseos de las Minas 1001, Fraccionamiento Paseos de Chávarri, C.P. 42186, Hidalgo.",
+    "contenido": {
+        "producto-1p": {
+            "nombre": "Bienvenido, con FNotes puedes crear y organizar tus notas, disfruta de la aplicacion y da click en el boton de 'Empezar'.",
+            "imagen": "/contenido/imagenProducto.jpg",
+            "precio": 100
+            
+        },
+        "producto-1" :  {
+
+        "nombre": "Aceite Aurrerá puro de soya 800 ml",
+
+        "precio": 27.00,
+
+        "descripcion": "Aceite vegetal comestible puro de soya ideal para cocinar, freír y sazonar tus platillos diarios con gran rendimiento."
+
+        },
+
+        "producto-2": {
+
+        "nombre": "Pan Bimbo blanco grande 620 g",
+
+        "precio": 54.00,
+
+        "descripcion": "Pan de caja blanco suave y esponjoso, adicionado con vitaminas y minerales. Ideal para sándwiches y desayunos familiares."
+
+        },
+
+        "producto-3": {
+
+        "nombre": "Atún Dolores aleta amarilla en agua 140 g",
+
+        "precio": 21.00,
+
+        "descripcion": "Lomo de atún aleta amarilla libre de conservadores, envasado en agua para una opción ligera, saludable y práctica."
+
+        },
+
+        "producto-4": {
+
+        "nombre": "Producto Lácteo Combinado Nutri Entero 1 L",
+
+        "precio": 19.00,
+
+        "descripcion": "Producto lácteo combinado adicionado con vitaminas A, D y hierro, excelente para complementar la alimentación diaria."
+
+        },
+
+        "producto-5": {
+
+        "nombre": "Detergente en polvo Roma multiusos 1 kg",
+
+        "precio": 35.00,
+
+        "descripcion": "Detergente en polvo multiusos biodegradable efectivo para el lavado de ropa blanca y de color, además de la limpieza del hogar."
+
+        },
+
+        "producto-6": {
+
+        "nombre": "Jabón Zote en barra rosa 400 g",
+
+        "precio": 24.00,
+
+        "descripcion": "Jabón de lavandería tradicional formulado a base de aceites de coco y sebo, excelente para el lavado a mano y remoción de manchas."
+
+        },
+
+        "producto-7": {
+
+        "nombre": "Sopa de Codo Liso 2 Yemina 250 g",
+
+        "precio": 10.00,
+
+        "descripcion": "Pasta de sémola de trigo durum fortificada con vitaminas y hierro, de rápida cocción para sopas y guarniciones."
+
+        },
+
+        "producto-8": {
+
+        "nombre": "Leche Condensada La Lechera Lata 375 g",
+
+        "precio": 24.00,
+
+        "descripcion": "Leche condensada elaborada con leche 100% de vaca, ideal para endulzar postres, cafés, gelatinas y repostería."
+
+        },
+
+        "producto-9": {
+
+        "nombre": "Sopa instantánea Maruchan Instant Lunch Camarón Limón y Habanero 64 g",
+
+        "precio": 14.00,
+
+        "descripcion": "Sopa de fideos de harina de trigo en vaso con sazonador sabor camarón, limón y toque de habanero, lista en minutos."
+
+        }
+    }
+}
+    
+
+            
+    
+        
