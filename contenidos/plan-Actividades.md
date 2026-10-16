@@ -1,108 +1,104 @@
 # Plan de Actividades - Tiendas VH
 
-## Objetivo
+## Objetivo y orden de entrega
 
-Organizar la implementación de Tiendas VH por fases. Cada fase define actividades y requisitos mínimos verificables para considerar que está terminada, de acuerdo con el PRD y la información disponible en `contenidos/mapa.json`.
+Implementar el catálogo informativo Tiendas VH en cuatro entregas secuenciales: **MVP → Supabase → Vercel → Google Analytics 4**. No avanzar a la fase siguiente hasta cumplir los criterios verificables de la anterior y crear su log. El alcance no incluye blog funcional ni campañas de correo.
 
-## Fase 1: Preparación y definición de insumos
+La aplicación usa Next.js, una tabla Supabase llamada `contactos`, despliegue en Vercel y GA4 al final. Firebase queda descartado. No inventar contenido, recursos ni credenciales. Las variables privadas las entrega el responsable mediante configuración de entorno; no deben incluirse en código cliente, documentación o logs.
 
-**Actividades mínimas**
-
-- Confirmar que el proyecto utilizará Next.js, Firebase, Google Analytics 4 y Vercel, con el código fuente en GitHub.
-- Revisar y validar los textos, precios, descripciones, dirección y enlace de Google Maps existentes en `contenidos/mapa.json`.
-- Reunir las fotografías de los nueve productos y las ilustraciones de bienvenida y mascota requeridas por el PRD.
-- Obtener los enlaces oficiales de Facebook y WhatsApp, el texto y destino de Términos y Condiciones, la configuración de Firebase y el identificador de medición de GA4.
-- Resolver la diferencia de ruta entre `/contenido`, mencionada en el PRD, y la carpeta existente `contenidos/`.
-
-**Requisitos mínimos para cerrar la fase**
-
-- Los datos del catálogo están confirmados y completos para los nueve productos.
-- Los recursos visuales y las configuraciones externas están disponibles, o se registran como bloqueos antes de integrar las funciones correspondientes.
-- Está definida una única ruta de referencia para cargar los contenidos.
-
-## Fase 2: Base técnica e identidad global
+## Fase 1: Preparación
 
 **Actividades mínimas**
 
-- Preparar la aplicación Next.js y su estructura de páginas y componentes.
-- Implementar la paleta del PRD: blanco `#FFFFFF`, verde `#2E981E`, amarillo `#FFD302`, rojo `#D42F27` y texto `#313337`.
-- Crear la navegación global con icono de inicio, logo, nombre comercial y enlace «contacto» hacia el formulario.
-- Crear el pie de página con logo, nombre comercial y año 2026.
-- Mantener los textos y datos del sitio en la carpeta de contenidos acordada.
+- Confirmar stack, secuencia y alcance; resolver el uso de `contenidos/` como única carpeta de contenidos.
+- Validar los nueve productos, dirección y enlace Google Maps en `contenidos/mapa.json`.
+- Confirmar la imagen única compartida para productos, el recurso `vistaMapa.jpg` si está disponible y los recursos de marca requeridos.
+- Registrar enlaces genéricos de demostración para Facebook/WhatsApp, texto de términos y dependencias futuras de Supabase/GA4.
 
-**Requisitos mínimos para cerrar la fase**
+**Cierre**
 
-- La navegación y el pie de página se muestran en las páginas principales y funcionan en móvil y escritorio.
-- El icono de inicio regresa a la página principal y «contacto» desplaza al formulario.
-- La interfaz conserva los colores definidos y presenta texto legible y de alto contraste.
+- Datos de catálogo y ubicación están validados; la ruta de contenidos es única.
+- Recursos o dependencias ausentes están anotados como bloqueos, no sustituidos por datos inventados.
+- Se crea un log de fase sin secretos ni datos personales.
 
-## Fase 3: Página principal y catálogo
-
-**Actividades mínimas**
-
-- Construir la página principal con la bienvenida, descripción de la tienda e ilustración de la mascota superheroína.
-- Mostrar los nueve productos en una cuadrícula de tres columnas por tres filas en escritorio, adaptada a pantallas pequeñas.
-- Presentar en cada producto su fotografía, nombre en negritas y precio.
-- Enlazar la imagen de cada producto con su página `/productos/[id]`.
-- Crear la página de detalle con imagen grande, nombre, precio y descripción correspondiente.
-
-**Requisitos mínimos para cerrar la fase**
-
-- Los nueve productos coinciden con los datos confirmados en contenidos y cada uno abre el detalle correcto.
-- Las páginas de detalle muestran la información del producto seleccionado, sin datos de otro producto.
-- Los productos usan fotografías reales o renderizadas; las ilustraciones de apoyo mantienen el estilo amigable y los colores de marca.
-- La cuadrícula y los detalles se pueden consultar sin desbordamientos en móvil y escritorio.
-
-## Fase 4: Ubicación y contacto
+## Fase 2: MVP funcional sin persistencia ni analítica
 
 **Actividades mínimas**
 
-- Mostrar la dirección de la sucursal y una imagen optimizada del mapa.
-- Enlazar el mapa a la ubicación exacta en Google Maps y abrir el enlace en otra pestaña.
-- Agregar enlaces de Facebook y WhatsApp con iconos SVG lineales, sin relleno.
-- Construir el formulario con nombre, correo, teléfono, aceptación de Términos y Condiciones y botón «Enviar».
-- Validar los campos y la aceptación de términos; mostrar un modal que indique qué debe corregir el usuario.
-- Guardar en Firebase los envíos válidos con nombre, email, teléfono y fecha de registro.
+- Implementar Next.js, navegación, footer 2026, identidad visual y adaptación móvil/escritorio.
+- Construir bienvenida, catálogo de nueve productos, detalles `/productos/[id]`, ubicación/mapa, enlaces sociales, formulario con validación, página de políticas y términos, aviso de próxima disponibilidad para el enlace de blog y 404.
+- Mantener el formulario en modo no persistente: validar y explicar su estado, sin simular un guardado ni afirmar que se enviaron datos.
+- Aplicar SEO progresivo con metadatos de Next.js, contenido accesible, robots/sitemap y textos alternativos coherentes.
+- Probar todos los recorridos y documentar defectos o bloqueos.
 
-**Requisitos mínimos para cerrar la fase**
+**Cierre**
 
-- La dirección coincide con la proporcionada en el PRD y el mapa abre el enlace configurado.
-- No se envía el formulario si faltan datos, el correo o teléfono son inválidos, o no se aceptaron los términos.
-- Los errores se explican en el modal; los datos válidos se registran en Firebase con los cuatro campos definidos.
-- Las credenciales privadas de Firebase no quedan expuestas en el código cliente.
+- Los nueve productos y todos los datos visibles coinciden con contenidos; los detalles inválidos y rutas inexistentes tienen respuesta adecuada.
+- Formulario bloquea valores inválidos o falta de aceptación y no afirma persistencia.
+- Navegación, recursos y contenido funcionan en móvil/escritorio sin desbordamientos ni errores bloqueantes.
+- SEO base, páginas legales, aviso de blog, sitemap y robots están comprobados; el log de fase está creado.
+- Supabase, despliegue productivo y GA4 aún no se integran.
 
-## Fase 5: Página 404 y medición
-
-**Actividades mínimas**
-
-- Crear una página 404 con el número, un mensaje claro y un enlace para volver al inicio.
-- Configurar GA4 para medir clics en Facebook, WhatsApp, el mapa y los productos, además de interacciones y envíos exitosos del formulario.
-- Verificar la medición de permanencia, tasa de rebote y páginas por sesión mediante GA4.
-
-**Requisitos mínimos para cerrar la fase**
-
-- Una ruta inexistente muestra la página 404 personalizada y permite regresar al inicio.
-- Los eventos definidos se registran una sola vez por interacción y se distinguen los envíos exitosos de los intentos fallidos.
-- La propiedad de GA4 recibe datos de prueba y permite consultar las métricas de uso establecidas en el PRD.
-
-## Fase 6: Verificación y publicación
+## Fase 3: Supabase
 
 **Actividades mínimas**
 
-- Probar los recorridos principales: inicio, catálogo, detalle de producto, ubicación, contacto y ruta inexistente.
-- Revisar visualización, navegación, enlaces y formulario en móvil y escritorio.
-- Confirmar que no se publican datos de prueba y que las configuraciones de Firebase y GA4 corresponden al entorno de producción.
-- Desplegar en Vercel y comprobar la versión publicada.
+- Crear/configurar únicamente la tabla `contactos`, con nombre, email, teléfono y fecha de registro.
+- Configurar variables de entorno y políticas con permisos mínimos; nunca exponer `service_role` en cliente.
+- Conectar el formulario: guardar un único registro por envío válido y comunicar éxito solo tras confirmación de Supabase.
+- Probar validación, persistencia, duplicados accidentales, errores de servicio y seguridad sin registrar datos sensibles.
 
-**Requisitos mínimos para cerrar la fase**
+**Cierre**
 
-- Los nueve productos, los enlaces externos, el formulario, el mapa y la página 404 funcionan en el sitio publicado.
-- No hay errores que impidan completar los recorridos descritos en el PRD.
-- El sitio publicado es accesible y las mediciones y el registro de leads apuntan a las configuraciones de producción.
+- Envío válido persiste una sola vez con los campos requeridos; entradas inválidas o sin aceptación no se guardan.
+- Errores de Supabase se comunican claramente y no exponen secretos.
+- El esquema no contiene tablas adicionales y el log de fase documenta pruebas y bloqueos.
 
-## Consideraciones y dependencias
+## Fase 4: Vercel
 
-- El PRD no incluye los enlaces de redes sociales, el contenido de Términos y Condiciones, las credenciales o configuración de Firebase, ni el identificador de GA4; deben proporcionarse antes de validar esas integraciones.
-- El archivo `mapa.json` contiene los datos de los productos, la ubicación y el enlace al mapa, pero no confirma que estén disponibles las imágenes individuales de los productos ni las ilustraciones de marca.
-- No se deben sustituir datos o recursos faltantes por valores inventados. Si una dependencia no está disponible, se registra como bloqueo y no se da por terminada la fase que depende de ella.
-- El alcance mínimo de este plan se limita a las páginas, interacciones e indicadores descritos en el PRD.
+**Actividades mínimas**
+
+- Configurar en Vercel las variables necesarias para Supabase en los entornos correspondientes.
+- Desplegar y probar rutas, metadatos, formulario con persistencia, HTTPS, políticas, mapa y 404 en el dominio publicado.
+- Confirmar que no se publicaron datos de prueba ni secretos.
+
+**Cierre**
+
+- El sitio público funciona y el formulario guarda en el proyecto Supabase de producción.
+- Los logs de despliegue y recorridos de usuario no tienen fallos bloqueantes.
+- URL, resultados, pendientes y log de fase quedan documentados sin credenciales.
+
+## Fase 5: Google Analytics 4
+
+**Actividades mínimas**
+
+- Incorporar el ID de medición suministrado después de aprobar el despliegue.
+- Medir clics en redes, mapa y productos, interacción y resultado del formulario, sin enviar nombre, email, teléfono ni otros datos personales.
+- Distinguir intento de envío de éxito confirmado; evitar eventos duplicados.
+- Verificar recepción en la propiedad correcta e informes de sesiones e interacción.
+
+**Cierre**
+
+- Eventos aparecen en GA4 de producción una vez por interacción; el éxito solo se registra cuando Supabase confirma el guardado.
+- No se transmiten datos personales y el log de fase queda documentado.
+
+## Fase 6: Verificación final
+
+**Actividades mínimas**
+
+- Ejecutar regresión integral en móvil y escritorio para catálogo, productos, mapa, redes, políticas, formulario, 404, persistencia y eventos.
+- Auditar SEO, accesibilidad, rendimiento, robots/sitemap, variables de entorno y ausencia de información de prueba.
+- Crear log de cierre con versión/URL, pruebas, resultados, incidencias y siguientes pasos.
+
+**Cierre**
+
+- Recorridos publicados completos sin defectos bloqueantes; cada pendiente está asignado o documentado.
+- Logs de cada fase existen y no incluyen secretos ni datos personales.
+
+## Dependencias y convenciones
+
+- La carpeta vigente es `contenidos/`; si el equipo decide otra ruta, actualizar ambos documentos y el código para mantener una sola referencia.
+- No se conocen enlaces oficiales, credenciales de Supabase ni ID de GA4: usar los enlaces genéricos previstos para demostración y registrar como bloqueantes los valores que deban ser entregados. No inventar ni solicitar secretos en los logs.
+- El PRD pide una sola imagen compartida para productos por limitación de tiempo; no atribuirle detalles que no muestra.
+- SEO se trabaja gradualmente desde el MVP y se vuelve a comprobar en producción. Las palabras clave son editoriales, no se renderizan como `meta keywords`.
+- Crear un log por fase bajo `contenidos/` con fecha, tareas, áreas modificadas, comandos/pruebas, resultado, bloqueos y siguiente fase. Excluir secretos, contenido de `.env` y datos personales.

@@ -1,64 +1,65 @@
 # Tareas de Implementación - Tiendas VH
 
-> Checklist de trabajo alineado con `plan-Actividades.md`. Completar las tareas en orden y no marcar una fase como terminada mientras sus criterios de aceptación sigan pendientes.
-IMPORTANTE: El prpyecto se va a desarollar como MVP despues la conexion con superbase, se sube a vercel y finalmente se añade el tag de google analytics
-La base de datos solo va a tener una tabla, llamada contactos, donde se añaden los nombres, telefonos y correos
+> Ejecutar las fases estrictamente en orden. Cada fase debe cumplir sus criterios de aceptación y dejar su log antes de iniciar la siguiente.
 
-El proyecto va a tener modificaiones futuras por ello es importante documentar cin los logs por cada fase 
-Si el proyecto es exitoso, se puede añadir un apartado de blogs y mandar emails de la base de datos. Mas sin embrago lo primero que se debe realizar es el MVP, este abarca todas las fases 
+## Orden obligatorio de entrega
+
+1. **MVP funcional sin persistencia ni analítica.** Construir y probar el catálogo informativo completo.
+2. **Supabase.** Conectar el formulario y validar el guardado en la tabla `contactos`.
+3. **Vercel.** Desplegar el MVP ya integrado con Supabase y validar producción.
+4. **Google Analytics 4.** Integrar el ID y los eventos después de validar el sitio publicado.
+
+No implementar blogs ni envío de campañas de correo en este alcance. El enlace de blog debe mostrar un aviso de próxima disponibilidad. No inventar configuraciones, datos, enlaces oficiales ni credenciales: registrar lo faltante como bloqueo. Nunca escribir secretos en documentación, código cliente o logs; el responsable los proporcionará mediante variables de entorno.
+
 ## Fase 1: Preparación y definición de insumos
 
-- [ ] **T01. Confirmar stack y estructura del proyecto.** Verificar Next.js, Firebase, GA4, Vercel y GitHub. **Cierre:** las herramientas y entornos están definidos.
-- [x] **T02. Validar el contenido existente.** Revisar nombres, precios, descripciones de los nueve productos, dirección y enlace de Maps en `mapa.json`. **Cierre:** los datos son correctos y están completos.
-- [ ] **T03. Resolver la ubicación de contenidos.** Acordar la ruta definitiva de contenidos, considerando que el PRD refiere `/contenido` y la carpeta actual es `contenidos/`. **Cierre:** el equipo usa una sola ruta.
-- [ ] **T04. Preparar los recursos visuales académicos.** Usar una sola imagen compartida para representar los productos en catálogo y detalles; generar con el agente la mascota y la ilustración de bienvenida. **Cierre:** la imagen compartida está disponible y la mascota/ilustración generadas respetan la identidad visual.
-- [ ] **T05. Recopilar configuraciones externas.** Usar `https://www.facebook.com/` y `https://www.whatsapp.com/` como enlaces genéricos de demostración, ya que el sitio es académico y no hay cuentas oficiales; proporcionar la configuración de superbase y el ID de medición de GA4; integrar los términos de `mapa.json`. **Cierre:** los enlaces y los IDs están confirmados, las credenciales se guardan de forma segura y el texto de términos está disponible para el formulario.
+- [x] **T01. Confirmar el stack y alcance.** Next.js, Supabase, Vercel y GA4; el orden de implementación será MVP → Supabase → Vercel → GA4. **Cierre:** alcance y dependencias documentados; Firebase queda descartado.
+- [x] **T02. Validar el contenido existente.** Revisar nombres, precios, descripciones de los nueve productos, dirección y enlace de Maps en `mapa.json`. **Cierre:** los datos son correctos y completos; conservar el estado validado si no cambian.
+- [x] **T03. Resolver la ruta de contenidos.** Acordar el uso de la carpeta existente `contenidos/` frente a `/contenido` del PRD. **Cierre:** existe una única ruta de referencia y el agente la usa en todo el proyecto.
+- [x] **T04. Confirmar recursos visuales.** Usar una sola imagen compartida para productos y detalles, el recurso de mapa `vistaMapa.jpg` si existe, y preparar la mascota e ilustración de bienvenida alineadas con la marca. **Cierre:** cada recurso requerido está disponible o su ausencia queda registrada como bloqueo, sin inventar archivos.
+- [x] **T05. Registrar dependencias externas sin bloquear el MVP.** Confirmar enlaces genéricos de demostración de Facebook y WhatsApp, términos desde `mapa.json`, variables necesarias de Supabase y futuro ID de GA4. **Cierre:** dependencias y responsable de entrega anotados; ninguna clave se incluye en el repositorio o los logs.
 
-## Fase 2: Base técnica, identidad y estructura SEO
+## Fase 2: MVP informativo
 
-- [ ] **T06. Preparar la aplicación y sus rutas.** Crear la estructura acordada en Next.js para inicio, detalle de producto y página 404. **Cierre:** las rutas base renderizan correctamente.
-- [ ] **T07. Implementar estilos globales.** Aplicar la paleta del PRD, tipografía legible, contraste y adaptación a móvil y escritorio. **Cierre:** los componentes globales respetan el sistema visual.
-- [ ] **T08. Implementar navegación y pie de página.** Añadir inicio, logo, nombre, ancla de contacto y footer con año 2026. **Cierre:** los enlaces navegan al destino esperado en todas las páginas.
-- [ ] **T09. Definir una plantilla de metadatos SEO.** Centralizar generación de título, descripción, URL canónica, robots y Open Graph para redes; usar la API de metadatos de Next.js. **Cierre:** las páginas no duplican etiquetas manualmente y cada ruta puede definir sus propios valores.
-- [ ] **T10. Establecer estructura SEO para contenidos.** Ordenar los datos de cada contenido como `seo` (etiquetas y metadatos), contenido de la página y `palabrasClave` al final. **Cierre:** la estructura está documentada y se aplica de manera uniforme; el orden organiza los datos, mientras que los metadatos se renderizan en `<head>`.
+- [ ] **T06. Preparar aplicación y rutas.** Implementar inicio, catálogo, detalle `/productos/[id]`, página de políticas y términos, y 404 personalizada. **Cierre:** rutas renderizan y los IDs inválidos y rutas inexistentes se manejan correctamente.
+- [ ] **T07. Implementar sistema visual adaptable.** Aplicar blanco `#FFFFFF`, verde `#2E981E`, amarillo `#FFD302`, rojo `#D42F27` y texto `#313337`, con contraste y adaptación móvil/escritorio. **Cierre:** contenido y controles son legibles, utilizables y no desbordan.
+- [ ] **T08. Implementar navegación y footer.** Añadir inicio, logo/nombre, enlace a contacto, enlace de blog con aviso de próxima disponibilidad y footer con año 2026. **Cierre:** enlaces funcionan desde las rutas principales y el aviso no simula una página de blog.
+- [ ] **T09. Construir bienvenida y catálogo.** Mostrar descripción de la tienda, recursos de marca y los nueve productos en cuadrícula adaptable; cada producto usa la imagen compartida y enlaza a su detalle. **Cierre:** datos coinciden con `mapa.json` y se ven correctamente en móvil y escritorio.
+- [ ] **T10. Construir detalles de producto.** Mostrar imagen compartida, nombre, precio y descripción del ID correspondiente. **Cierre:** cada detalle corresponde al producto solicitado y un ID inválido devuelve estado no encontrado.
+- [ ] **T11. Construir ubicación y contacto.** Mostrar dirección, imagen del mapa enlazada a Google Maps en pestaña nueva, redes sociales y formulario con nombre, email, teléfono y aceptación de términos. **Cierre:** dirección/enlaces coinciden con los datos disponibles y se puede consultar la política y los términos.
+- [ ] **T12. Validar formulario sin persistencia.** Mostrar errores concretos en un modal para campos inválidos o falta de aceptación. En esta fase no guardar datos ni afirmar que se enviaron; dejar el formulario preparado para conectarse en T17. **Cierre:** entradas inválidas se bloquean y el estado de éxito no afirma persistencia.
+- [ ] **T13. Aplicar SEO y accesibilidad base.** Usar metadatos de Next.js por ruta, título/descripción únicos, canonical donde corresponda, jerarquía semántica, un H1, textos alternativos y directivas robots para la 404. **Cierre:** cada página pública tiene contenido/metadatos coherentes y la 404 no se presenta como indexable.
+- [ ] **T14. Probar y cerrar el MVP.** Probar navegación, nueve productos, detalles, mapa, redes, políticas/términos, validación del formulario y 404 en móvil y escritorio; revisar sitemap, robots, imágenes y desbordamientos. **Cierre:** recorridos sin defectos bloqueantes; generar log de Fase 2 con cambios, pruebas, resultados y pendientes. No integrar Supabase, Vercel ni GA4 antes de este cierre.
 
-## Fase 3: Inicio, catálogo y detalle de productos
+## Fase 3: Integración con Supabase
 
-- [ ] **T11. Construir el hero de inicio.** Mostrar descripción de la tienda, mascota e ilustración de bienvenida generadas por el agente. **Cierre:** los recursos corresponden a la identidad de marca y se adaptan a móvil.
-- [ ] **T12. Construir el catálogo.** Presentar los nueve productos con la misma imagen compartida, nombre en negritas y precio en cuadrícula responsive. **Cierre:** aparecen los nueve productos y cada imagen enlaza al detalle correcto.
-- [ ] **T13. Implementar páginas de detalle.** Mostrar la imagen compartida, nombre, precio y descripción según el ID del producto. **Cierre:** cada ruta carga la información correcta y una ruta de producto inválida se maneja de forma clara.
-- [ ] **T14. Añadir SEO específico para inicio y productos.** Definir título y descripción únicos, URL canónica y vista previa social; generar metadata de producto desde sus datos. **Cierre:** no hay títulos ni descripciones genéricos o duplicados entre productos.
-- [ ] **T15. Aplicar SEO on-page y accesibilidad.** Usar una jerarquía correcta de encabezados, enlaces descriptivos y texto alternativo fiel a las imágenes compartidas y a la mascota; incorporar palabras clave de forma natural en títulos y contenido visible. **Cierre:** cada página tiene un H1 claro y las imágenes tienen texto alternativo útil, sin atribuir a la imagen compartida detalles que no muestra.
-- [ ] **T16. Revisar las palabras clave por página.** Registrar al final de cada contenido las palabras clave pertinentes para esa página y comprobar que reflejen su contenido real. **Cierre:** no se repiten listas genéricas ni se fuerzan palabras clave en el texto.
+- [ ] **T15. Preparar Supabase y esquema mínimo.** Usar exclusivamente una tabla llamada `contactos`, con nombre, email, teléfono y fecha de registro (`created_at` o el nombre acordado). **Cierre:** esquema documentado y coincide con las variables/configuración entregadas; no crear tablas adicionales.
+- [ ] **T16. Proteger acceso y configuración.** Configurar variables de entorno y políticas de acceso de mínimo privilegio; nunca exponer una clave `service_role` en el cliente. **Cierre:** `.env` permanece local/no se registra en logs y las claves privadas solo se usan en servidor cuando corresponda.
+- [ ] **T17. Conectar el formulario.** Guardar una sola vez cada envío válido en `contactos`, incluyendo fecha de registro; comunicar éxito y errores de persistencia sin filtrar datos sensibles. **Cierre:** pruebas verifican un registro válido, rechazo de entradas inválidas/no aceptadas y manejo de error de Supabase.
+- [ ] **T18. Validar integración y cerrar fase.** Comprobar esquema, permisos y flujo completo en entorno de prueba. **Cierre:** datos válidos aparecen una sola vez y no hay secretos expuestos; generar log de Fase 3. No empezar despliegue productivo si esta fase no cierra.
 
-## Fase 4: Ubicación y contacto
+## Fase 4: Despliegue en Vercel
 
-- [ ] **T17. Implementar ubicación y mapa.** Mostrar dirección e imagen optimizada enlazada a Google Maps en una pestaña nueva. **Cierre:** la dirección coincide con la confirmada y el enlace abre la ubicación correcta.
-- [ ] **T18. Implementar enlaces sociales.** Añadir Facebook y WhatsApp con iconografía SVG lineal y usar los enlaces genéricos acordados para la demostración académica. **Cierre:** ambos enlaces funcionan en móvil y escritorio y no se presentan como cuentas oficiales de la tienda.
-- [ ] **T19. Implementar y validar el formulario.** Capturar nombre, email, teléfono y aceptación de los términos cargados desde `mapa.json`; mostrar modal con errores concretos. **Cierre:** el usuario puede consultar los términos y no se envían datos inválidos ni sin aceptación.
-- [ ] **T20. Integrar el registro en Firebase.** Guardar nombre, email, teléfono y fecha de registro; proteger credenciales y reglas de acceso. **Cierre:** un envío válido se guarda una sola vez y las credenciales privadas no se exponen.
-- [ ] **T21. Revisar indexación de contenido útil.** Confirmar que la página principal, catálogo y detalles pueden indexarse y tienen metadatos; excluir rutas que no aporten resultados de búsqueda, como formularios de confirmación si existieran. **Cierre:** las directivas robots coinciden con el propósito de cada página.
+- [ ] **T19. Configurar entorno de Vercel.** Añadir únicamente las variables Supabase requeridas en la configuración segura del proyecto y confirmar dominios/base URL para metadatos. **Cierre:** variables disponibles en el entorno correcto, sin incluir secretos en el código.
+- [ ] **T20. Desplegar y validar producción.** Publicar en Vercel y probar catálogo, detalles, 404, políticas, mapa y envío persistente del formulario. **Cierre:** sitio accesible por HTTPS, rutas y Supabase funcionan en producción y no se muestran datos de prueba.
+- [ ] **T21. Cerrar despliegue.** Revisar logs de despliegue y errores funcionales; generar log de Fase 4 con URL, pruebas, incidencias y pendientes, sin secretos. **Cierre:** aprobación de producción antes de instalar analítica.
 
-## Fase 5: Página 404 y analítica
+## Fase 5: Google Analytics 4
 
-- [ ] **T22. Crear la página 404.** Mostrar el código, un mensaje y un enlace al inicio. **Cierre:** una URL inexistente presenta la página personalizada.
-- [ ] **T23. Configurar metadatos de la página 404.** Evitar su indexación y no asignarle una URL canónica que la haga parecer una página válida. **Cierre:** el estado HTTP y las directivas evitan indexación incorrecta.
-- [ ] **T24. Instrumentar eventos de GA4.** Medir clics en Facebook, WhatsApp, mapa y productos, además de interacción y envío exitoso del formulario. **Cierre:** cada evento se dispara una vez y distingue éxito de intento fallido.
-- [ ] **T25. Verificar métricas de uso.** Comprobar duración/tiempo de interacción, tasa de rebote y páginas por sesión en GA4. **Cierre:** las métricas se reciben en la propiedad correcta.
+- [ ] **T22. Configurar GA4 tras producción.** Integrar el ID de medición proporcionado mediante configuración de entorno adecuada y respetar consentimiento/configuración aplicable. **Cierre:** etiqueta solo activa en el entorno previsto y el ID no es inventado.
+- [ ] **T23. Instrumentar eventos.** Medir clics en Facebook, WhatsApp, mapa y productos, interacción con el formulario, intentos y envíos exitosos; evitar duplicados y no incluir datos personales en eventos. **Cierre:** cada evento se dispara una vez y éxito se registra solo tras confirmar guardado en Supabase.
+- [ ] **T24. Verificar analítica en producción.** Validar recepción en la propiedad GA4 correcta y revisar informes disponibles de interacción, sesiones y páginas. **Cierre:** eventos de prueba visibles y sin datos personales; generar log de Fase 5.
 
-## Fase 6: Verificación, SEO técnico y publicación
+## Fase 6: Revisión final
 
-- [ ] **T26. Probar recorridos funcionales.** Verificar inicio, nueve productos, detalles, mapa, redes, formulario y 404 en móvil y escritorio. **Cierre:** se completan los recorridos sin errores bloqueantes.
-- [ ] **T27. Auditar metadatos y contenido SEO.** Revisar títulos, descripciones, canonical, Open Graph, robots, encabezados, textos alternativos y palabras clave por ruta. **Cierre:** valores únicos y correctos, sin metadatos faltantes o contenido engañoso.
-- [ ] **T28. Verificar indexación técnica.** Configurar y revisar `robots.txt` y sitemap XML para incluir únicamente rutas públicas válidas; comprobar que las páginas indexables no estén bloqueadas. **Cierre:** sitemap y reglas corresponden a las rutas publicadas.
-- [ ] **T29. Revisar rendimiento y presentación.** Comprobar imágenes optimizadas, carga y ausencia de desbordamientos en móvil y escritorio. **Cierre:** recursos principales cargan correctamente y el contenido se puede leer y navegar.
-- [ ] **T30. Validar configuración de producción.** Confirmar que Firebase y GA4 apuntan a producción y que no se publican datos de prueba. **Cierre:** integraciones productivas verificadas.
-- [ ] **T31. Desplegar en Vercel y hacer revisión final.** Publicar y comprobar rutas, formulario, analítica y metadatos en el dominio final. **Cierre:** el sitio público funciona y puede rastrearse según las directivas definidas.
+- [ ] **T25. Ejecutar regresión integral.** Repetir recorridos de MVP, persistencia, Vercel y analítica en escritorio y móvil. **Cierre:** catálogo, formulario, mapa, redes, políticas, 404 y eventos funcionan sin defectos bloqueantes.
+- [ ] **T26. Auditar calidad de publicación.** Revisar SEO, robots/sitemap, accesibilidad, rendimiento, imágenes, variables y ausencia de datos o secretos de prueba. **Cierre:** lista de comprobación completada y hallazgos corregidos o registrados.
+- [ ] **T27. Documentar cierre.** Crear log final con versiones desplegadas, verificaciones realizadas, bloqueos y próximos pasos; no incluir credenciales ni datos personales. **Cierre:** trabajo y pendientes quedan entendibles para el siguiente agente.
 
 ## Convenciones SEO para cada página
 
-1. **Al inicio de la definición de contenido:** metadatos SEO: título, descripción, URL canónica, directiva de indexación y datos para compartir (Open Graph).
-2. **Después:** contenido visible, original y específico de la página, con encabezados semánticos y palabras clave integradas naturalmente.
-3. **Al final:** lista interna de palabras clave relacionadas con esa página, para organización editorial y revisión.
+1. Al inicio de la definición de contenido: metadatos SEO, título, descripción, canonical cuando corresponda, indexación y Open Graph.
+2. Después: contenido visible específico, encabezados semánticos y palabras clave integradas naturalmente.
+3. Al final: lista interna de palabras clave pertinentes; no generar la etiqueta HTML `meta keywords` ni repetir términos artificialmente.
 
-Las palabras clave sirven para orientar el contenido; no se debe depender de la etiqueta HTML `meta keywords`, que los buscadores principales no utilizan como señal de posicionamiento. Las palabras clave tampoco deben repetirse de forma artificial.
+El SEO se implementa gradualmente durante el MVP y se valida de nuevo en producción. Los logs se guardan por fase en `contenidos/`, con fecha, tareas cerradas, archivos/áreas modificadas, pruebas, resultados, bloqueos y siguientes pasos; nunca incluir secretos, valores de `.env` ni datos personales.
