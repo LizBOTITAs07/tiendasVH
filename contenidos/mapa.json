@@ -1,12 +1,22 @@
 {
     "nombre": "Tiendas VH express",
-    "icono": "/contenido/iconoVH.png",
+    "icono": "/contenido/VHlogo.png",
     "ubicacion":"Paseos de las Minas 1001, Fraccionamiento Paseos de Chávarri, C.P. 42186, Hidalgo.",
+    "linkMaps": "https://maps.app.goo.gl/YuNAQHVKj2qTAyB88?g_st=aw",
+    "terminosCondiciones": {
+        "titulo": "Términos y condiciones y uso de datos",
+        "contenido": [
+            "Este sitio forma parte de un proyecto académico y su formulario se utiliza para demostrar y evaluar el funcionamiento de la plataforma.",
+            "El formulario solicita nombre, correo electrónico y teléfono. Al enviarlo, aceptas que estos datos se utilicen exclusivamente con fines académicos y de evaluación del proyecto. No se venderán, usarán para publicidad ni divulgarán a terceros con fines independientes.",
+            "Los datos enviados se almacenan en Firebase, el servicio de infraestructura configurado para el proyecto, y podrán ser consultados únicamente por las personas autorizadas que lo desarrollan o evalúan. Google Analytics 4 puede procesar datos técnicos de navegación e interacción para medir el uso académico del sitio, conforme a su configuración y políticas aplicables.",
+            "No incluyas información sensible en el formulario. Proporcionar datos es voluntario; puedes navegar el sitio sin enviarlos. Para enviar el formulario debes aceptar estos términos.",
+            "El catálogo es informativo y académico. Los precios y la disponibilidad pueden cambiar y deben confirmarse directamente con la sucursal."
+        ]
+    },
     "contenido": {
-        "producto-1p": {
-            "nombre": "Bienvenido, con FNotes puedes crear y organizar tus notas, disfruta de la aplicacion y da click en el boton de 'Empezar'.",
-            "imagen": "/contenido/imagenProducto.jpg",
-            "precio": 100
+        "producto-imagen": {
+            "imagen": "/contenido/productos.jpg"
+        
             
         },
         "producto-1" :  {

@@ -322,13 +322,21 @@ LCP: \le 2.5 segundos.
 INP: < 200 ms.
 
 CLS: < 0.1.
+# Consideraciones 
+Para SEO se debe regionalizar la pagina para Hidalgo Mexico
+Se agregara un apartado de blogs a futuro, por ahora solo deja el link y que muestre un pop-up diciendo que pronto serra añadida esa solicitud 
+Se debe generar una pagina que describa los politicas y terminos 
+Por cuestionnes de tiempo se usara una sola imagen para los productos, esta caracteristica sera cambiada 
+tambien es importante mencionar que el SEo se debe aplicar de menra gradual por cada fase 
+Dentro de la carpeta contenidos, hay un archivo json llamado mapas, ahi se muestran los textos sugeridos para la pagina, icono, e productos
+La paginas era un catalogo informativo, debido que la surcusal es fisica
+El mapa de google maps esta en contenidos como "vistaMapa.jpg"
+el link esta en el archivo mapa.json 
 
-Es de suma importancia regionaliizar la ppagina, y tener un apartado para los futos blogs que aun no estan disponibles puede s usara 404 como pagina de reemplazo. 
-Puedes generar un pop-up que describa de manera resumida los terminos y condiciones 
- Se usara una sola imagen para los productos, la ruta estara en el mapa .json
-Es importante que menciones cuales son la veces que necsitas de informacion externa 
-Los textos alternativos deben ser descriptivos, 
-Agrega las palabras clave caundo ya cuentes con el objetivo 
+El responsable de la base de datos le proporcionara los datos que necesite en el archivo .env. Se iran mostrando las claves segun el proyecto se desarolle por seguridad 
+
+El proyecto ya esta en un repositorio git hub, es crucial que no subas el archivo .env
+
 
 
 

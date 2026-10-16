@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 720" role="img" aria-labelledby="title description">
+  <title id="title">Superheroina de Tiendas VH</title>
+  <desc id="description">Ilustracion amigable de una mujer adulta con cabello canoso, antifaz verde y traje de superheroina verde con detalles amarillos.</desc>
+  <path d="M110 600c-36-85-28-183 12-254l90-9 192 15 105 29c38 76 31 158 3 219H110Z" fill="#FFD302"/>
+  <path d="m211 363 107 51 110-52 39 238H174l37-237Z" fill="#2E981E"/>
+  <path d="m280 399 39 37 38-37-12 201h-54l-11-201Z" fill="#FFD302"/>
+  <path d="M217 598c7-80 17-132 41-166 14-20 35-30 61-30 28 0 51 11 66 32 24 34 34 86 40 164H217Z" fill="#2E981E"/>
+  <path d="m319 441 15 20-15 18-15-18 15-20Z" fill="#FFFFFF"/>
+  <path d="m289 446 30 35 30-35 24 28-54 62-54-62 24-28Z" fill="#FFD302"/>
+  <path d="M222 260c4-77 43-125 103-125 64 0 101 46 103 123l-11 80c-7 53-48 91-91 91s-83-38-91-91l-13-78Z" fill="#F1BD91"/>
+  <path d="M216 263c-22-92 29-165 109-165 74 0 120 64 101 157l-28-28-13-49c-34 28-82 43-153 38l-16 47Z" fill="#D9D6C8"/>
+  <path d="M218 244c29-20 61-30 101-29 39 1 72 13 101 33l-12 42c-27-20-56-30-88-30-32 0-62 10-91 29l-11-45Z" fill="#2E981E"/>
+  <path d="m244 270 62 1-12 24h-40l-10-25Zm85 1 63-2-10 25h-41l-12-23Z" fill="#FFFFFF"/>
+  <path d="M305 321c9 7 19 7 28 0" fill="none" stroke="#9D5D49" stroke-linecap="round" stroke-width="5"/>
+  <path d="M235 301c-6 12-5 27 2 37m163-37c6 12 5 27-2 37" fill="none" stroke="#D99772" stroke-linecap="round" stroke-width="6"/>
+  <path d="M267 359c17 15 35 22 54 22 20 0 39-7 56-22" fill="none" stroke="#B94F47" stroke-linecap="round" stroke-width="5"/>
+  <path d="m223 373-27 9-31 75 57 7 34-48-33-43Zm194 0 28 9 31 75-57 7-34-48 32-43Z" fill="#F1BD91"/>
+  <path d="m196 443-28 14-8 19 46 12 19-15-29-30Zm253 0 28 14 8 19-46 12-19-15 29-30Z" fill="#F1BD91"/>
+  <path d="M246 176c20-26 43-39 69-40m73 9c13 12 22 29 27 49" fill="none" stroke="#F4F0E4" stroke-linecap="round" stroke-width="16"/>
+  <path d="m320 68 10 20 22 3-16 15 4 22-20-10-20 10 4-22-16-15 22-3 10-20Z" fill="#FFD302"/>
+  <path d="M115 628h410" stroke="#313337" stroke-linecap="round" stroke-width="8" opacity=".12"/>
+</svg>
