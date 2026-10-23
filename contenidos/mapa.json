@@ -3,6 +3,7 @@
     "icono": "/contenido/VHLogo.png",
     "ubicacion":"Paseos de las Minas 1001, Fraccionamiento Paseos de Chávarri, C.P. 42186, Hidalgo.",
     "linkMaps": "https://maps.app.goo.gl/YuNAQHVKj2qTAyB88?g_st=aw",
+    "mapaHTML": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14992.857432804349!2d-98.72843741284177!3d20.0414622!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1a7570fd68025%3A0xd167475b9853985e!2sBodega%20Aurrera%20Express!5e0!3m2!1ses-419!2smx!4v1792511498956!5m2!1ses-419!2smx\" width=\"400\" height=\"300\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
     "terminosCondiciones": {
         "titulo": "Términos y condiciones y uso de datos",
         "contenido": [

@@ -1,0 +1,12 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Validate Tiendas VH phase 2",
+			"type": "shell",
+			"command": "cd tiendas-vh-scaffold && npm run lint && npm run build",
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
