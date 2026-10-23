@@ -64,7 +64,12 @@ export async function POST(request: Request) {
 
     if (error) {
       console.error("Supabase rechazó el registro de contacto.", {
+        name: error.name,
         code: error.code,
+        status:
+          "status" in error && typeof error.status === "number"
+            ? error.status
+            : undefined,
       });
       return Response.json(
         { message: "No fue posible guardar el contacto. Intenta más tarde." },
