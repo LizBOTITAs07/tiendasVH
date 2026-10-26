@@ -1,12 +1,36 @@
 "use client";
 
 import {
+  useCallback,
   useEffect,
   useRef,
   useState,
   type FormEvent,
 } from "react";
 import Link from "next/link";
+import Script from "next/script";
+
+type TurnstileRenderOptions = {
+  sitekey: string;
+  action: string;
+  theme: "light";
+  callback: (token: string) => void;
+  "error-callback": () => void;
+  "expired-callback": () => void;
+};
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (
+        container: HTMLElement,
+        options: TurnstileRenderOptions,
+      ) => string;
+      reset: (widgetId?: string) => void;
+      remove: (widgetId: string) => void;
+    };
+  }
+}
 
 type FormDialog = {
   title: string;
@@ -17,14 +41,73 @@ type FormDialog = {
 export function ContactForm() {
   const [dialog, setDialog] = useState<FormDialog | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileError, setTurnstileError] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const turnstileRef = useRef<HTMLDivElement>(null);
+  const turnstileWidgetId = useRef<string | null>(null);
+  const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
+
+  const renderTurnstile = useCallback(() => {
+    if (!turnstileSiteKey || !turnstileRef.current || !window.turnstile) {
+      setTurnstileError(
+        "No se pudo iniciar la verificación. Recarga la página e intenta más tarde.",
+      );
+      return;
+    }
+
+    if (turnstileWidgetId.current) return;
+
+    try {
+      turnstileWidgetId.current = window.turnstile.render(
+        turnstileRef.current,
+        {
+          sitekey: turnstileSiteKey,
+          action: "contacto",
+          theme: "light",
+          callback: (token) => {
+            setTurnstileToken(token);
+            setTurnstileError("");
+          },
+          "error-callback": () => {
+            setTurnstileToken("");
+            setTurnstileError(
+              "No se pudo completar la verificación anti-spam.",
+            );
+          },
+          "expired-callback": () => {
+            setTurnstileToken("");
+            setTurnstileError("La verificación venció. Complétala nuevamente.");
+          },
+        },
+      );
+    } catch (error) {
+      if (!(error instanceof Error)) throw error;
+      console.error("No se pudo inicializar Turnstile.", {
+        name: error.name,
+      });
+      setTurnstileError(
+        "No se pudo iniciar la verificación. Recarga la página e intenta más tarde.",
+      );
+    }
+  }, [turnstileSiteKey]);
 
   useEffect(() => {
     if (dialog && dialogRef.current && !dialogRef.current.open) {
       dialogRef.current.showModal();
     }
   }, [dialog]);
+
+  useEffect(
+    () => () => {
+      if (turnstileWidgetId.current && window.turnstile) {
+        window.turnstile.remove(turnstileWidgetId.current);
+        turnstileWidgetId.current = null;
+      }
+    },
+    [],
+  );
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -51,6 +134,9 @@ export function ContactForm() {
     if (!formData.has("terms")) {
       errors.push("Acepta los términos y condiciones para continuar.");
     }
+    if (!turnstileToken) {
+      errors.push("Completa la verificación anti-spam para continuar.");
+    }
 
     if (errors.length > 0) {
       setDialog({
@@ -72,6 +158,8 @@ export function ContactForm() {
           email,
           telefono: String(formData.get("phone") ?? ""),
           termsAccepted: true,
+          companyWebsite: String(formData.get("companyWebsite") ?? ""),
+          turnstileToken,
         }),
       });
       const result: unknown = await response.json();
@@ -119,6 +207,10 @@ export function ContactForm() {
       });
     } finally {
       setIsSubmitting(false);
+      setTurnstileToken("");
+      if (turnstileWidgetId.current && window.turnstile) {
+        window.turnstile.reset(turnstileWidgetId.current);
+      }
     }
   }
 
@@ -166,6 +258,47 @@ export function ContactForm() {
             Ingresa un número de 10 dígitos.
           </small>
         </div>
+        <div aria-hidden="true" className="form-honeypot">
+          <label htmlFor="contact-company-website">
+            Deja este campo vacío
+          </label>
+          <input
+            autoComplete="off"
+            id="contact-company-website"
+            name="companyWebsite"
+            tabIndex={-1}
+          />
+        </div>
+        {turnstileSiteKey ? (
+          <>
+            <div
+              aria-label="Verificación para evitar envíos automatizados"
+              className="turnstile-widget"
+              ref={turnstileRef}
+            />
+            <Script
+              src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+              strategy="afterInteractive"
+              onError={() => {
+                setTurnstileError(
+                  "No se pudo cargar la verificación anti-spam.",
+                );
+              }}
+              onReady={renderTurnstile}
+            />
+            <p aria-live="polite" className="form-note">
+              {turnstileError ||
+                (turnstileToken
+                  ? "Verificación completada."
+                  : "Completa la verificación anti-spam para enviar el formulario.")}
+            </p>
+          </>
+        ) : (
+          <p aria-live="polite" className="form-note">
+            El formulario está temporalmente deshabilitado hasta configurar la
+            verificación anti-spam.
+          </p>
+        )}
         <label className="terms-checkbox">
           <input name="terms" type="checkbox" required />
           <span>
@@ -175,7 +308,7 @@ export function ContactForm() {
         </label>
         <button
           className="button button-primary"
-          disabled={isSubmitting}
+          disabled={isSubmitting || !turnstileToken}
           type="submit"
         >
           {isSubmitting ? "Enviando..." : "Enviar"}

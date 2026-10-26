@@ -9,7 +9,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   ...createPageMetadata(
     store.name,
-    `Catálogo informativo de ${store.name}. Consulta productos, precios y detalles.`,
+    `Consulta el catálogo, precios y ubicación de ${store.name}. Visita nuestra sucursal en Hidalgo.`,
     "/",
   ),
   title: {
@@ -19,9 +19,36 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  const localBusinessData = {
+    "@context": "https://schema.org",
+    "@type": "GroceryStore",
+    name: store.name,
+    description: `Catálogo informativo y ubicación de ${store.name} en Hidalgo, México.`,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Paseos de las Minas 1001",
+      addressLocality: "Fraccionamiento Paseos de Chávarria",
+      postalCode: "42186",
+      addressRegion: "Hidalgo",
+      addressCountry: "MX",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: store.mapCoordinates.latitude,
+      longitude: store.mapCoordinates.longitude,
+    },
+    hasMap: store.mapsUrl,
+  };
+
   return (
     <html lang="es-MX">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(localBusinessData).replace(/</g, "\\u003c"),
+          }}
+        />
         <SiteHeader />
         {children}
         <SiteFooter />

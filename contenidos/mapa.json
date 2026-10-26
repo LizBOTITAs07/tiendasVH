@@ -1,8 +1,8 @@
 {
     "nombre": "Tiendas VH express",
     "icono": "/contenido/VHLogo.png",
-    "ubicacion":"Paseos de las Minas 1001, Fraccionamiento Paseos de Chávarri, C.P. 42186, Hidalgo.",
-    "linkMaps": "https://maps.app.goo.gl/YuNAQHVKj2qTAyB88?g_st=aw",
+    "ubicacion":"Paseos de las Minas 1001, Fraccionamiento Paseos de Chávarria, C.P. 42186, Hidalgo.",
+    "linkMaps": "https://www.google.com/maps/search/?api=1&query=20.0414622%2C-98.72843741284177",
     "mapaHTML": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14992.857432804349!2d-98.72843741284177!3d20.0414622!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1a7570fd68025%3A0xd167475b9853985e!2sBodega%20Aurrera%20Express!5e0!3m2!1ses-419!2smx!4v1792511498956!5m2!1ses-419!2smx\" width=\"400\" height=\"300\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
     "terminosCondiciones": {
         "titulo": "Términos y condiciones y uso de datos",
@@ -10,6 +10,7 @@
             "Este sitio forma parte de un proyecto académico y su formulario se utiliza para demostrar y evaluar el funcionamiento de la plataforma.",
             "El formulario solicita nombre, correo electrónico y teléfono. Al enviarlo, aceptas que estos datos se utilicen exclusivamente con fines académicos y de evaluación del proyecto. No se venderán, usarán para publicidad ni divulgarán a terceros con fines independientes.",
             "Cuando el registro de contactos esté habilitado, los datos enviados se almacenarán en Supabase y podrán ser consultados únicamente por las personas autorizadas que desarrollan o evalúan el proyecto. Si se habilita analítica, esta podrá procesar datos técnicos de navegación e interacción conforme a su configuración y políticas aplicables.",
+            "Para reducir envíos automatizados, este sitio puede utilizar Cloudflare Turnstile. Al cargar o completar esa verificación, el navegador se comunica con Cloudflare, que puede procesar datos técnicos de conexión y del navegador para evaluar la solicitud conforme a sus políticas aplicables. Si la verificación no se completa, el formulario no guardará el contacto.",
             "No incluyas información sensible en el formulario. Proporcionar datos es voluntario; puedes navegar el sitio sin enviarlos. Para enviar el formulario debes aceptar estos términos.",
             "El catálogo es informativo y académico. Los precios y la disponibilidad pueden cambiar y deben confirmarse directamente con la sucursal."
         ]

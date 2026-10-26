@@ -1,11 +1,39 @@
 import { createClient } from "@supabase/supabase-js";
 import { validateContactSubmission } from "@/lib/contact-validation";
+import { verifyTurnstileToken } from "@/lib/turnstile";
 
 export async function POST(request: Request) {
   let payload: unknown;
+  const contentType = request.headers
+    .get("content-type")
+    ?.split(";", 1)[0]
+    .trim()
+    .toLowerCase();
+
+  if (contentType !== "application/json") {
+    return Response.json(
+      { message: "El formulario debe enviarse en formato JSON." },
+      { status: 415 },
+    );
+  }
+
+  const contentLength = Number(request.headers.get("content-length"));
+  if (Number.isFinite(contentLength) && contentLength > 8192) {
+    return Response.json(
+      { message: "El contenido del formulario excede el tamaño permitido." },
+      { status: 413 },
+    );
+  }
 
   try {
-    payload = await request.json();
+    const body = await request.text();
+    if (new TextEncoder().encode(body).byteLength > 8192) {
+      return Response.json(
+        { message: "El contenido del formulario excede el tamaño permitido." },
+        { status: 413 },
+      );
+    }
+    payload = JSON.parse(body);
   } catch (error) {
     if (error instanceof SyntaxError) {
       return Response.json(
@@ -23,6 +51,42 @@ export async function POST(request: Request) {
         message: "Revisa los datos antes de enviar el formulario.",
         errors: validation.errors,
       },
+      { status: 400 },
+    );
+  }
+
+  const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+  const expectedHostname = process.env.TURNSTILE_EXPECTED_HOSTNAME?.trim();
+
+  if (
+    !turnstileSiteKey ||
+    !turnstileSecret ||
+    (process.env.NODE_ENV === "production" && !expectedHostname)
+  ) {
+    console.error("Falta la configuración de verificación anti-spam.");
+    return Response.json(
+      { message: "El formulario no está disponible por el momento." },
+      { status: 503 },
+    );
+  }
+
+  const turnstileResult = await verifyTurnstileToken(
+    validation.turnstileToken,
+    turnstileSecret,
+    expectedHostname,
+  );
+
+  if (!turnstileResult.verified) {
+    if (turnstileResult.reason === "unavailable") {
+      return Response.json(
+        { message: "La verificación no está disponible. Intenta más tarde." },
+        { status: 503 },
+      );
+    }
+
+    return Response.json(
+      { message: "Completa nuevamente la verificación anti-spam." },
       { status: 400 },
     );
   }

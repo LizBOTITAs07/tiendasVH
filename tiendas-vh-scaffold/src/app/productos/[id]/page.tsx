@@ -31,7 +31,7 @@ export async function generateMetadata({
 
   return createPageMetadata(
     product.name,
-    product.description,
+    `${product.description} Disponible en el catálogo informativo de ${store.name} en Hidalgo.`,
     `/productos/${product.id}`,
   );
 }

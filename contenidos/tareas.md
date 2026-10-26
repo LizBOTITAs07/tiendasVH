@@ -40,8 +40,8 @@ No implementar blogs ni envío de campañas de correo en este alcance. El enlace
 
 ## Fase 4: Despliegue en Vercel
 
-- [ ] **T19. Configurar entorno de Vercel.** Añadir únicamente las variables Supabase requeridas en la configuración segura del proyecto y confirmar dominios/base URL para metadatos. **Cierre:** variables disponibles en el entorno correcto, sin incluir secretos en el código.
-- [ ] **T20. Desplegar y validar producción.** Publicar en Vercel y probar catálogo, detalles, 404, políticas, mapa y envío persistente del formulario. **Cierre:** sitio accesible por HTTPS, rutas y Supabase funcionan en producción y no se muestran datos de prueba.
+- [ ] **T19. Configurar entorno de Vercel.** Añadir las variables Supabase y, antes de habilitar envíos públicos, las credenciales de Cloudflare Turnstile en la configuración segura del proyecto; definir `TURNSTILE_EXPECTED_HOSTNAME` y confirmar dominios/base URL para metadatos. **Cierre:** variables disponibles solo en entornos aprobados, sin secretos en el código ni en previews públicos.
+- [ ] **T20. Desplegar y validar producción.** Publicar en Vercel y probar catálogo, detalles, 404, políticas, mapa, formulario y verificación anti-bots; confirmar que el pin de Google Maps corresponde a Tiendas VH antes de publicar datos geográficos estructurados. **Cierre:** sitio accesible por HTTPS, rutas, captcha y Supabase funcionan en producción y la ubicación publicada coincide con la sucursal.
 - [ ] **T21. Cerrar despliegue.** Revisar logs de despliegue y errores funcionales; generar log de Fase 4 con URL, pruebas, incidencias y pendientes, sin secretos. **Cierre:** aprobación de producción antes de instalar analítica.
 
 ## Fase 5: Google Analytics 4

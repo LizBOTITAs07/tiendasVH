@@ -1,6 +1,6 @@
 import storeContent from "../../../contenidos/mapa.json";
 import logoImage from "../../../contenidos/VHLogo.png";
-import mascotImage from "../../../contenidos/mascota-vh.svg";
+import mascotImage from "../../../contenidos/mascota.png";
 import productImage from "../../../contenidos/productos.jpg";
 import mapImage from "../../../contenidos/vistaMapa.jpg";
 
@@ -28,6 +28,7 @@ export const store = {
   address: storeContent.ubicacion,
   mapsUrl: storeContent.linkMaps,
   mapEmbedUrl: getMapEmbedUrl(storeContent.mapaHTML),
+  mapCoordinates: getMapCoordinates(storeContent.mapaHTML),
   terms: storeContent.terminosCondiciones,
   logo: logoImage,
   mascot: mascotImage,
@@ -42,6 +43,34 @@ function getMapEmbedUrl(embedHtml: string) {
   }
 
   return source;
+}
+
+function getMapCoordinates(embedHtml: string) {
+  const coordinates = embedHtml.match(
+    /!2d(-?\d+(?:\.\d+)?)!3d(-?\d+(?:\.\d+)?)/,
+  );
+
+  if (!coordinates) {
+    throw new Error(
+      "No se encontraron las coordenadas del mapa en contenidos/mapa.json.",
+    );
+  }
+
+  const longitude = Number(coordinates[1]);
+  const latitude = Number(coordinates[2]);
+
+  if (
+    !Number.isFinite(latitude) ||
+    !Number.isFinite(longitude) ||
+    latitude < -90 ||
+    latitude > 90 ||
+    longitude < -180 ||
+    longitude > 180
+  ) {
+    throw new Error("Las coordenadas del mapa no son válidas.");
+  }
+
+  return { latitude, longitude };
 }
 
 export const products = Object.entries(storeContent.contenido)

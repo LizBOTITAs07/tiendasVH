@@ -103,8 +103,7 @@ export default function Home() {
           <div className="contact-form-panel">
             <h3>Contáctanos</h3>
             <p>
-              Completa el formulario de demostración. Aún no guarda ni envía
-              información.
+              Déjanos tus datos y nos pondremos en contacto contigo.
             </p>
             <ContactForm />
           </div>

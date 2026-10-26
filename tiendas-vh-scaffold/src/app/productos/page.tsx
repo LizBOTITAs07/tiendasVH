@@ -5,7 +5,7 @@ import { products, store } from "@/lib/store-data";
 
 export const metadata: Metadata = createPageMetadata(
   "Catálogo",
-  `Consulta los ${products.length} productos del catálogo informativo de ${store.name}.`,
+  `Consulta ${products.length} productos y precios de ${store.name}. Visita nuestra sucursal en Hidalgo.`,
   "/productos",
 );
 

@@ -5,7 +5,7 @@ export type ContactSubmission = {
 };
 
 export type ContactValidation =
-  | { valid: true; value: ContactSubmission }
+  | { valid: true; value: ContactSubmission; turnstileToken: string }
   | { valid: false; errors: string[] };
 
 export function validateContactSubmission(
@@ -25,6 +25,10 @@ export function validateContactSubmission(
     typeof fields.telefono === "string"
       ? fields.telefono.replace(/\D/g, "")
       : "";
+  const turnstileToken =
+    typeof fields.turnstileToken === "string"
+      ? fields.turnstileToken.trim()
+      : "";
 
   if (nombre.length < 1 || nombre.length > 120) {
     errors.push("El nombre debe tener entre 1 y 120 caracteres.");
@@ -41,6 +45,16 @@ export function validateContactSubmission(
   if (fields.termsAccepted !== true) {
     errors.push("Acepta los términos y condiciones para continuar.");
   }
+  if (turnstileToken.length === 0 || turnstileToken.length > 2048) {
+    errors.push("Completa la verificación anti-spam para continuar.");
+  }
+  if (
+    fields.companyWebsite !== undefined &&
+    (typeof fields.companyWebsite !== "string" ||
+      fields.companyWebsite.trim().length > 0)
+  ) {
+    errors.push("No fue posible procesar el formulario.");
+  }
 
   if (errors.length > 0) {
     return { valid: false, errors };
@@ -49,5 +63,6 @@ export function validateContactSubmission(
   return {
     valid: true,
     value: { nombre, email, telefono },
+    turnstileToken,
   };
 }
