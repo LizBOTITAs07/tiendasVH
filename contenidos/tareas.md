@@ -33,10 +33,10 @@ No implementar blogs ni envío de campañas de correo en este alcance. El enlace
 
            ## Fase 3: Integración con Supabase
 
-- [ ] **T15. Preparar Supabase y esquema mínimo.** Usar exclusivamente una tabla llamada `contactos`, con nombre, email, teléfono y fecha de registro (`created_at` o el nombre acordado). **Cierre:** esquema documentado y coincide con las variables/configuración entregadas; no crear tablas adicionales.
-- [ ] **T16. Proteger acceso y configuración.** Configurar variables de entorno y políticas de acceso de mínimo privilegio; nunca exponer una clave `service_role` en el cliente. **Cierre:** `.env` permanece local/no se registra en logs y las claves privadas solo se usan en servidor cuando corresponda.
-- [ ] **T17. Conectar el formulario.** Guardar una sola vez cada envío válido en `contactos`, incluyendo fecha de registro; comunicar éxito y errores de persistencia sin filtrar datos sensibles. **Cierre:** pruebas verifican un registro válido, rechazo de entradas inválidas/no aceptadas y manejo de error de Supabase.
-- [ ] **T18. Validar integración y cerrar fase.** Comprobar esquema, permisos y flujo completo en entorno de prueba. **Cierre:** datos válidos aparecen una sola vez y no hay secretos expuestos; generar log de Fase 3. No empezar despliegue productivo si esta fase no cierra.
+- [x] **T15. Preparar Supabase y esquema mínimo.** Usar exclusivamente una tabla llamada `contactos`, con nombre, email, teléfono y fecha de registro (`created_at` o el nombre acordado). **Cierre:** esquema documentado y coincide con las variables/configuración entregadas; no crear tablas adicionales.
+- [x] **T16. Proteger acceso y configuración.** Configurar variables de entorno y políticas de acceso de mínimo privilegio; nunca exponer una clave `service_role` en el cliente. **Cierre:** `.env` permanece local/no se registra en logs y las claves privadas solo se usan en servidor cuando corresponda.
+- [x] **T17. Conectar el formulario.** Guardar una sola vez cada envío válido en `contactos`, incluyendo fecha de registro; comunicar éxito y errores de persistencia sin filtrar datos sensibles. **Cierre:** pruebas verifican un registro válido, rechazo de entradas inválidas/no aceptadas y manejo de error de Supabase.
+- [x] **T18. Validar integración y cerrar fase.** Comprobar esquema, permisos y flujo completo en entorno de prueba. **Cierre:** datos válidos aparecen una sola vez y no hay secretos expuestos; generar log de Fase 3. No empezar despliegue productivo si esta fase no cierra.
 
 ## Fase 4: Despliegue en Vercel
 
