@@ -2,7 +2,6 @@ import storeContent from "../../../contenidos/mapa.json";
 import logoImage from "../../../contenidos/VHLogo.png";
 import mascotImage from "../../../contenidos/mascota.png";
 import productImage from "../../../contenidos/productos.jpg";
-import mapImage from "../../../contenidos/vistaMapa.jpg";
 
 type ProductContent = {
   nombre: string;
@@ -32,7 +31,6 @@ export const store = {
   terms: storeContent.terminosCondiciones,
   logo: logoImage,
   mascot: mascotImage,
-  mapImage,
 };
 
 function getMapEmbedUrl(embedHtml: string) {
