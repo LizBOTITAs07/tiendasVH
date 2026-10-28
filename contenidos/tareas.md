@@ -40,14 +40,14 @@ No implementar blogs ni envío de campañas de correo en este alcance. El enlace
 
 ## Fase 4: Despliegue en Vercel
 
-- [ ] **T19. Configurar entorno de Vercel.** Añadir las variables Supabase y, antes de habilitar envíos públicos, las credenciales de Cloudflare Turnstile en la configuración segura del proyecto; definir `TURNSTILE_EXPECTED_HOSTNAME` y confirmar dominios/base URL para metadatos. **Cierre:** variables disponibles solo en entornos aprobados, sin secretos en el código ni en previews públicos.
+- [ ] **T19. Configurar entorno de Vercel.** Añadir las variables Supabase y, antes de habilitar envíos públicos, las credenciales de Cloudflare Turnstile en la configuración segura del proyecto; definir `TURNSTILE_EXPECTED_HOSTNAME`, `NEXT_PUBLIC_SITE_URL` y `NEXT_PUBLIC_GTM_ID` para los entornos aprobados. **Cierre:** variables disponibles solo en entornos aprobados, sin secretos en el código ni en previews públicos.
 - [ ] **T20. Desplegar y validar producción.** Publicar en Vercel y probar catálogo, detalles, 404, políticas, mapa, formulario y verificación anti-bots; confirmar que el pin de Google Maps corresponde a Tiendas VH antes de publicar datos geográficos estructurados. **Cierre:** sitio accesible por HTTPS, rutas, captcha y Supabase funcionan en producción y la ubicación publicada coincide con la sucursal.
 - [ ] **T21. Cerrar despliegue.** Revisar logs de despliegue y errores funcionales; generar log de Fase 4 con URL, pruebas, incidencias y pendientes, sin secretos. **Cierre:** aprobación de producción antes de instalar analítica.
 
 ## Fase 5: Google Analytics 4
 
-- [ ] **T22. Configurar GA4 tras producción.** Integrar el ID de medición proporcionado mediante configuración de entorno adecuada y respetar consentimiento/configuración aplicable. **Cierre:** etiqueta solo activa en el entorno previsto y el ID no es inventado.
-- [ ] **T23. Instrumentar eventos.** Medir clics en Facebook, WhatsApp, mapa y productos, interacción con el formulario, intentos y envíos exitosos; evitar duplicados y no incluir datos personales en eventos. **Cierre:** cada evento se dispara una vez y éxito se registra solo tras confirmar guardado en Supabase.
+- [ ] **T22. Configurar GTM y GA4 tras producción.** Cargar el contenedor GTM proporcionado solo en producción y configurar dentro de GTM la etiqueta GA4 con el ID de medición de la propiedad; respetar consentimiento/configuración aplicable. **Cierre:** etiqueta activa solo en el entorno previsto y eventos visibles en GA4.
+- [ ] **T23. Instrumentar eventos.** Medir clics en Facebook, WhatsApp y productos; carga del mapa incrustado; interacción con el formulario, intentos y envíos exitosos. El iframe de Google Maps es de otro origen y no se mide el clic dentro de él. Evitar duplicados y no incluir datos personales. **Cierre:** cada evento se dispara una vez y éxito solo tras confirmar guardado en Supabase.
 - [ ] **T24. Verificar analítica en producción.** Validar recepción en la propiedad GA4 correcta y revisar informes disponibles de interacción, sesiones y páginas. **Cierre:** eventos de prueba visibles y sin datos personales; generar log de Fase 5.
 
 ## Fase 6: Revisión final

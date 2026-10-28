@@ -1,5 +1,6 @@
 {
     "nombre": "Tiendas VH express",
+   
     "icono": "/contenido/VHLogo.png",
     "ubicacion":"Paseos de las Minas 1001, Fraccionamiento Paseos de Chávarria, C.P. 42186, Hidalgo.",
     "linkMaps": "https://www.google.com/maps/search/?api=1&query=20.0414622%2C-98.72843741284177",
@@ -9,7 +10,7 @@
         "contenido": [
             "Este sitio forma parte de un proyecto académico y su formulario se utiliza para demostrar y evaluar el funcionamiento de la plataforma.",
             "El formulario solicita nombre, correo electrónico y teléfono. Al enviarlo, aceptas que estos datos se utilicen exclusivamente con fines académicos y de evaluación del proyecto. No se venderán, usarán para publicidad ni divulgarán a terceros con fines independientes.",
-            "Cuando el registro de contactos esté habilitado, los datos enviados se almacenarán en Supabase y podrán ser consultados únicamente por las personas autorizadas que desarrollan o evalúan el proyecto. Si se habilita analítica, esta podrá procesar datos técnicos de navegación e interacción conforme a su configuración y políticas aplicables.",
+            "Cuando el registro de contactos esté habilitado, los datos enviados se almacenarán en Supabase y podrán ser consultados únicamente por las personas autorizadas que desarrollan o evalúan el proyecto. Si se habilita analítica mediante Google Tag Manager y Google Analytics, esta podrá procesar datos técnicos de navegación e interacción conforme a su configuración y políticas aplicables. Los eventos configurados en este sitio no incluyen nombre, correo electrónico ni teléfono.",
             "Para reducir envíos automatizados, este sitio puede utilizar Cloudflare Turnstile. Al cargar o completar esa verificación, el navegador se comunica con Cloudflare, que puede procesar datos técnicos de conexión y del navegador para evaluar la solicitud conforme a sus políticas aplicables. Si la verificación no se completa, el formulario no guardará el contacto.",
             "No incluyas información sensible en el formulario. Proporcionar datos es voluntario; puedes navegar el sitio sin enviarlos. Para enviar el formulario debes aceptar estos términos.",
             "El catálogo es informativo y académico. Los precios y la disponibilidad pueden cambiar y deben confirmarse directamente con la sucursal."

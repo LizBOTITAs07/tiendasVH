@@ -1,10 +1,20 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { GoogleTagManager } from "@/components/google-tag-manager";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { createPageMetadata } from "@/lib/metadata";
 import { store } from "@/lib/store-data";
 import "./globals.css";
+
+const configuredGtmId =
+  process.env.NODE_ENV === "production"
+    ? process.env.NEXT_PUBLIC_GTM_ID
+    : undefined;
+
+if (configuredGtmId && !/^GTM-[A-Z0-9]+$/.test(configuredGtmId)) {
+  throw new Error("NEXT_PUBLIC_GTM_ID debe tener el formato GTM-XXXXXXXX.");
+}
 
 export const metadata: Metadata = {
   ...createPageMetadata(
@@ -43,6 +53,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="es-MX">
       <body>
+        {configuredGtmId && (
+          <GoogleTagManager containerId={configuredGtmId} />
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

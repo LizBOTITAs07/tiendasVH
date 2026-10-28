@@ -9,6 +9,7 @@ import {
 } from "react";
 import Link from "next/link";
 import Script from "next/script";
+import { trackEvent } from "@/lib/analytics";
 
 type TurnstileRenderOptions = {
   sitekey: string;
@@ -47,6 +48,7 @@ export function ContactForm() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const turnstileRef = useRef<HTMLDivElement>(null);
   const turnstileWidgetId = useRef<string | null>(null);
+  const hasTrackedStart = useRef(false);
   const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
   const renderTurnstile = useCallback(() => {
@@ -112,6 +114,7 @@ export function ContactForm() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (isSubmitting) return;
+    trackEvent("contact_form_attempt");
 
     const formData = new FormData(event.currentTarget);
     const name = String(formData.get("name") ?? "").trim();
@@ -148,6 +151,7 @@ export function ContactForm() {
     }
 
     setIsSubmitting(true);
+    trackEvent("contact_form_submit");
 
     try {
       const response = await fetch("/api/contactos", {
@@ -195,6 +199,7 @@ export function ContactForm() {
         title: "Contacto guardado",
         message: result.message,
       });
+      trackEvent("generate_lead");
       formRef.current?.reset();
     } catch (error) {
       if (!(error instanceof TypeError) && !(error instanceof SyntaxError)) {
@@ -219,6 +224,12 @@ export function ContactForm() {
       <form
         className="contact-form"
         onSubmit={handleSubmit}
+        onFocusCapture={() => {
+          if (!hasTrackedStart.current) {
+            hasTrackedStart.current = true;
+            trackEvent("contact_form_start");
+          }
+        }}
         noValidate
         ref={formRef}
       >

@@ -26,12 +26,8 @@ export function createPageMetadata(
       siteName: store.name,
       title,
       description: localizedDescription,
-    },
-    ...(siteUrl
-      ? {
-          metadataBase: new URL(siteUrl),
-          alternates: { canonical: new URL(path, siteUrl).toString() },
-          openGraph: {
+      ...(siteUrl
+        ? {
             images: [
               {
                 url: store.logo.src,
@@ -40,7 +36,13 @@ export function createPageMetadata(
                 alt: `Logotipo de ${store.name}`,
               },
             ],
-          },
+          }
+        : {}),
+    },
+    ...(siteUrl
+      ? {
+          metadataBase: new URL(siteUrl),
+          alternates: { canonical: new URL(path, siteUrl).toString() },
         }
       : {}),
   };

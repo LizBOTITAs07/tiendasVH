@@ -51,6 +51,31 @@ protocolo ni ruta. Reinicia el servidor local después de cambiar variables.
 Antes de abrir el formulario públicamente, confirma las variables de Vercel y
 que el aviso de privacidad informe del uso de Cloudflare Turnstile.
 
+## Google Tag Manager y Google Analytics
+
+El contenedor GTM se carga solo en producción mediante
+`NEXT_PUBLIC_GTM_ID`. El ID anotado para este proyecto (`GTM-TSSFH5MC`) es un
+ID de contenedor de Google Tag Manager, no un ID de medición GA4 (`G-...`).
+Configúralo en el entorno Production de Vercel. El sitio publica estos eventos
+en `dataLayer`, sin información personal:
+
+- `product_select` (`item_id`, `item_name`)
+- `social_click` (`network`)
+- `contact_form_start`
+- `contact_form_attempt`
+- `contact_form_submit` (solo tras superar validaciones locales)
+- `generate_lead` (solo después de que el servidor confirme el guardado)
+- `map_embed_loaded` (carga del iframe; no mide clics dentro del mapa)
+
+En Google Tag Manager, configura una etiqueta Google/GA4 con el ID de medición
+de la propiedad y publica el contenedor. Después crea las activaciones/eventos
+de GA4 para los eventos anteriores y verifica su recepción en DebugView/Realtime.
+No envíes campos del formulario ni datos personales como parámetros.
+
+Para canonical, Open Graph, sitemap y robots del dominio publicado, configura
+también `NEXT_PUBLIC_SITE_URL=https://tiendas-vh.vercel.app` en Production.
+Los cambios de variables de entorno requieren un nuevo despliegue.
+
 ## Validación
 
 ```bash
