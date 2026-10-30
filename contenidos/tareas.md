@@ -50,6 +50,8 @@ No implementar blogs ni envío de campañas de correo en este alcance. El enlace
 - [ ] **T23. Instrumentar eventos.** Medir clics en Facebook, WhatsApp y productos; carga del mapa incrustado; interacción con el formulario, intentos y envíos exitosos. El iframe de Google Maps es de otro origen y no se mide el clic dentro de él. Evitar duplicados y no incluir datos personales. **Cierre:** cada evento se dispara una vez y éxito solo tras confirmar guardado en Supabase.
 - [ ] **T24. Verificar analítica en producción.** Validar recepción en la propiedad GA4 correcta y revisar informes disponibles de interacción, sesiones y páginas. **Cierre:** eventos de prueba visibles y sin datos personales; generar log de Fase 5.
 
+**Seguimiento 2026-10-30:** la responsable informó que configuró GA4 en GTM. La verificación pública aún no encuentra el contenedor en el HTML y el sitemap publicado está vacío; por eso T22-T24 siguen pendientes. Ver [log-09-2026-10-30.md](./log-09-2026-10-30.md) para resultados y siguientes pasos. No iniciar Fase 6 hasta validar eventos en GA4.
+
 ## Fase 6: Revisión final
 
 - [ ] **T25. Ejecutar regresión integral.** Repetir recorridos de MVP, persistencia, Vercel y analítica en escritorio y móvil. **Cierre:** catálogo, formulario, mapa, redes, políticas, 404 y eventos funcionan sin defectos bloqueantes.
