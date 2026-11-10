@@ -14,9 +14,6 @@ export function SiteFooter() {
           <Link href="/#contacto">Contacto</Link>
           <Link href="/#blog">Blog</Link>
         </div>
-        <p id="blog" className="blog-notice">
-          Blog: próximamente.
-        </p>
         <p className="copyright">© 2026 {store.name}</p>
       </div>
     </footer>

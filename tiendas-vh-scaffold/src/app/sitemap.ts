@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { blogPosts } from "@/lib/blog-data";
 import { products } from "@/lib/store-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -12,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     "/productos",
     "/politicas-y-terminos",
+    ...blogPosts.map((post) => `/blog/${post.slug}`),
     ...products.map((product) => `/productos/${product.id}`),
   ];
 

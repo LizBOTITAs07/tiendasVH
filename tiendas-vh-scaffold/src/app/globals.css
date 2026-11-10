@@ -386,6 +386,233 @@ a:focus-visible {
   scroll-margin-top: 20px;
 }
 
+.blog-offers-section {
+  padding-block: 48px 64px;
+  background: #f2f7ef;
+}
+
+.blog-offers-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: start;
+  gap: 48px;
+}
+
+.blog-offers-grid h2 {
+  margin: 0 0 18px;
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+
+.offers-carousel {
+  margin-top: 22px;
+}
+
+.offer-slide {
+  display: grid;
+  min-height: 250px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(150px, 0.9fr);
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-white);
+}
+
+.offer-image {
+  width: 100%;
+  height: 250px;
+  object-fit: contain;
+  background: var(--color-white);
+}
+
+.offer-copy {
+  padding: 20px;
+}
+
+.offer-copy p {
+  margin: 0 0 8px;
+  color: var(--color-muted);
+}
+
+.offer-copy h3 {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.offer-copy .offer-price {
+  margin: 0;
+  color: #267a1b;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.offer-controls,
+.offer-control-buttons,
+.offer-dots {
+  display: flex;
+  align-items: center;
+}
+
+.offer-controls {
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.offer-dots {
+  gap: 10px;
+}
+
+.offer-dot {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 1px solid #267a1b;
+  border-radius: 50%;
+  background: var(--color-white);
+  cursor: pointer;
+}
+
+.offer-dot[aria-pressed="true"] {
+  background: #267a1b;
+}
+
+.offer-control-buttons {
+  gap: 8px;
+}
+
+.offer-arrow {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.offer-arrow:hover {
+  border-color: #267a1b;
+  color: #267a1b;
+}
+
+.offers-disclaimer {
+  margin: 12px 0 0;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+}
+
+.blog-list {
+  display: grid;
+  gap: 18px;
+}
+
+.blog-card {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.blog-card:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.blog-card h3 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.blog-card-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+}
+
+.blog-card-image {
+  width: 100%;
+  height: 132px;
+  border-radius: 6px;
+  background: var(--color-white);
+  object-fit: contain;
+}
+
+.blog-read-button {
+  min-width: 92px;
+  gap: 8px;
+}
+
+.blog-article {
+  max-width: 900px;
+}
+
+.blog-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+  color: var(--color-muted);
+  font-size: 0.92rem;
+}
+
+.blog-breadcrumbs a {
+  color: #267a1b;
+  font-weight: 700;
+}
+
+.blog-article h1 {
+  max-width: 800px;
+  margin: 0 0 14px;
+  font-size: 2.6rem;
+  line-height: 1.15;
+}
+
+.blog-article-intro {
+  margin: 0 0 24px;
+  color: var(--color-muted);
+  font-size: 1.12rem;
+}
+
+.blog-article-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  margin-bottom: 32px;
+  border-radius: 8px;
+  background: var(--color-surface);
+  object-fit: contain;
+}
+
+.blog-article-section {
+  margin-block: 26px;
+}
+
+.blog-article-section h2 {
+  margin: 0 0 8px;
+  font-size: 1.45rem;
+  line-height: 1.3;
+}
+
+.blog-article-section p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.blog-back-link {
+  display: inline-flex;
+  margin-top: 14px;
+  color: #267a1b;
+  font-weight: 800;
+  text-decoration: none;
+}
+
 .copyright {
   text-align: right;
 }
@@ -599,6 +826,11 @@ a:focus-visible {
   .contact-grid {
     grid-template-columns: 1fr;
   }
+
+  .blog-offers-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
 }
 
 @media (max-width: 600px) {
@@ -627,6 +859,44 @@ a:focus-visible {
     grid-template-columns: 1fr;
     gap: 28px;
     padding-block: 40px;
+  }
+
+  .blog-offers-section {
+    padding-block: 36px 46px;
+  }
+
+  .blog-offers-grid h2 {
+    font-size: 1.6rem;
+  }
+
+  .offer-slide {
+    grid-template-columns: 1fr;
+  }
+
+  .offer-image {
+    height: 190px;
+  }
+
+  .offer-copy {
+    padding: 16px;
+  }
+
+  .blog-card-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+
+  .blog-card-image {
+    height: 112px;
+  }
+
+  .blog-read-button {
+    min-width: 78px;
+    padding-inline: 12px;
+  }
+
+  .blog-article h1 {
+    font-size: 1.8rem;
   }
 
   .hero-art {

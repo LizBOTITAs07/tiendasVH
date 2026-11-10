@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
+import { BlogSection } from "@/components/blog-section";
 import { SocialLinks, TrackedMapEmbed } from "@/components/location-widgets";
 import { ProductCard } from "@/components/product-card";
 import { products, store } from "@/lib/store-data";
@@ -48,6 +49,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <BlogSection />
 
       <section
         className="shell contact-section"
