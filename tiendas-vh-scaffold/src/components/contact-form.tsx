@@ -120,6 +120,7 @@ export function ContactForm() {
     const name = String(formData.get("name") ?? "").trim();
     const email = String(formData.get("email") ?? "").trim();
     const phone = String(formData.get("phone") ?? "").replace(/\D/g, "");
+    const colonia = String(formData.get("colonia") ?? "").trim();
     const errors: string[] = [];
 
     if (name.length < 1 || name.length > 120) {
@@ -133,6 +134,9 @@ export function ContactForm() {
     }
     if (phone.length !== 10) {
       errors.push("Ingresa un teléfono de 10 dígitos.");
+    }
+    if (colonia.length < 1 || colonia.length > 120) {
+      errors.push("La colonia debe tener entre 1 y 120 caracteres.");
     }
     if (!formData.has("terms")) {
       errors.push("Acepta los términos y condiciones para continuar.");
@@ -161,6 +165,8 @@ export function ContactForm() {
           nombre: name,
           email,
           telefono: String(formData.get("phone") ?? ""),
+          colonia,
+          aceptaCorreos: formData.has("emailConsent"),
           termsAccepted: true,
           companyWebsite: String(formData.get("companyWebsite") ?? ""),
           turnstileToken,
@@ -269,6 +275,16 @@ export function ContactForm() {
             Ingresa un número de 10 dígitos.
           </small>
         </div>
+        <div className="form-field">
+          <label htmlFor="contact-neighborhood">Colonia</label>
+          <input
+            autoComplete="address-level3"
+            id="contact-neighborhood"
+            maxLength={120}
+            name="colonia"
+            required
+          />
+        </div>
         <div aria-hidden="true" className="form-honeypot">
           <label htmlFor="contact-company-website">
             Deja este campo vacío
@@ -317,6 +333,14 @@ export function ContactForm() {
             <Link href="/politicas-y-terminos">políticas y términos</Link>.
           </span>
         </label>
+        <label className="terms-checkbox">
+          <input name="emailConsent" type="checkbox" />
+          <span>
+            Acepto recibir por correo electrónico seguimiento de esta
+            solicitud, novedades y promociones de Tiendas VH. Es opcional y no
+            condiciona el envío del formulario.
+          </span>
+        </label>
         <button
           className="button button-primary"
           disabled={isSubmitting || !turnstileToken}
@@ -325,8 +349,8 @@ export function ContactForm() {
           {isSubmitting ? "Enviando..." : "Enviar"}
         </button>
         <p className="form-note">
-          Tus datos se utilizarán para atender tu solicitud conforme a las
-          políticas y términos del sitio.
+          La autorización para recibir correos solo se guardará si marcas la
+          casilla. Este sitio no envía correos automáticos ni campañas.
         </p>
       </form>
 

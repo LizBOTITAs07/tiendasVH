@@ -2,6 +2,8 @@ export type ContactSubmission = {
   nombre: string;
   email: string;
   telefono: string;
+  colonia: string;
+  acepta_correos: boolean;
 };
 
 export type ContactValidation =
@@ -25,6 +27,9 @@ export function validateContactSubmission(
     typeof fields.telefono === "string"
       ? fields.telefono.replace(/\D/g, "")
       : "";
+  const colonia =
+    typeof fields.colonia === "string" ? fields.colonia.trim() : "";
+  const aceptaCorreos = fields.aceptaCorreos === true;
   const turnstileToken =
     typeof fields.turnstileToken === "string"
       ? fields.turnstileToken.trim()
@@ -41,6 +46,12 @@ export function validateContactSubmission(
   }
   if (telefono.length !== 10) {
     errors.push("Ingresa un teléfono de 10 dígitos.");
+  }
+  if (colonia.length < 1 || colonia.length > 120) {
+    errors.push("La colonia debe tener entre 1 y 120 caracteres.");
+  }
+  if (typeof fields.aceptaCorreos !== "boolean") {
+    errors.push("Indica si aceptas recibir correos.");
   }
   if (fields.termsAccepted !== true) {
     errors.push("Acepta los términos y condiciones para continuar.");
@@ -62,7 +73,13 @@ export function validateContactSubmission(
 
   return {
     valid: true,
-    value: { nombre, email, telefono },
+    value: {
+      nombre,
+      email,
+      telefono,
+      colonia,
+      acepta_correos: aceptaCorreos,
+    },
     turnstileToken,
   };
 }

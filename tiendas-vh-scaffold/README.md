@@ -20,10 +20,37 @@ desde `../contenidos/`.
 
 Configura `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` en
 `.env.local` dentro de esta carpeta. No uses una clave `service_role`.
-El formulario inserta contactos desde una ruta de servidor y necesita que la
-migración `supabase/migrations/20261023110000_create_contactos.sql` se ejecute
-en el SQL Editor del proyecto Supabase. La política resultante permite insertar
-al rol anónimo y no permite consultar, actualizar ni borrar registros.
+El formulario inserta contactos desde una ruta de servidor. En una instalación
+nueva, ejecuta las migraciones
+`supabase/migrations/20261023110000_create_contactos.sql` y
+`supabase/migrations/20261111100000_add_colonia_and_email_consent.sql`, en ese
+orden, en el SQL Editor del proyecto Supabase. Si la primera migración ya está
+aplicada, ejecuta únicamente la segunda. La política permite insertar al rol
+anónimo y no permite consultar, actualizar ni borrar registros. La nueva
+migración agrega colonia y el consentimiento opcional para correos.
+
+La nueva columna `colonia` se incorpora inicialmente sin `NOT NULL` para no
+inventar información en registros existentes; una restricción `NOT VALID`
+exige el valor en inserciones nuevas. Después de aplicar la migración, si deseas
+vaciar la tabla y hacer obligatoria la colonia para todos los registros, puedes
+ejecutar este bloque en el SQL Editor. **Elimina permanentemente todos los
+contactos existentes y reinicia el contador de IDs; no lo ejecutes si necesitas
+conservar esos registros.**
+
+```sql
+BEGIN;
+
+TRUNCATE TABLE public.contactos RESTART IDENTITY;
+ALTER TABLE public.contactos
+  VALIDATE CONSTRAINT contactos_colonia_required_check;
+ALTER TABLE public.contactos
+  ALTER COLUMN colonia SET NOT NULL;
+
+COMMIT;
+```
+
+La columna `acepta_correos` es `false` por defecto para no atribuir
+retroactivamente consentimiento a contactos ya registrados.
 
 ## Protección contra spam
 
